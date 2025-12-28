@@ -1,0 +1,60 @@
+version: "3.9"
+
+services:
+  postgres_db:
+    build:
+      context: ./db
+    image: postgres:16
+    container_name: postgres_db
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin
+      POSTGRES_DB: machines
+    ports:
+      - "5433:5432"   # host:container
+    volumes:
+      - ./dockerMount/machine-db:/var/lib/postgresql/data
+      - ./dockerMount/machine-db-init-data:/docker-entrypoint-initdb.d
+
+  machine-service:
+    build:
+      context: ./machine-service
+      dockerfile: Dockerfile
+    image: localhost/machine-service:latest
+    depends_on:
+      - postgres_db
+    ports:
+      - "9090:9090"   # host:container
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres_db:5432/machines
+      SPRING_DATASOURCE_USERNAME: admin
+      SPRING_DATASOURCE_PASSWORD: admin
+      SPRING_JPA_HIBERNATE_DDL_AUTO: create
+    command: ["sh", "-c", "sleep 5 && java -jar /app/app.jar"]
+
+  maintenance-service:
+    build:
+      context: ./maintenance-service
+      dockerfile: Dockerfile
+    image: localhost/maintenance-service:latest
+    depends_on:
+      - postgres_db
+      - machine-service
+    ports:
+      - "9091:9090"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres_db:5432/maintenance
+      SPRING_DATASOURCE_USERNAME: admin
+      SPRING_DATASOURCE_PASSWORD: admin
+    command: ["sh", "-c", "sleep 5 && java -jar /app/app.jar"]
+
+  gateway:
+    build:
+      context: ./api-gateway
+      dockerfile: Dockerfile
+    ports:
+      - "8085:8085"
+    depends_on:
+      - machine-service
+      - maintenance-service
+

@@ -1,0 +1,39 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "com.mmst.maintenanceservice.grpc";
+option java_outer_classname = "Maintenance";
+
+service MaintenanceService {
+  rpc ScheduleMaintenance(ScheduleRequest) returns (MaintenanceResponse);
+  rpc GetTaskStatus(TaskRequest) returns (MaintenanceResponse);
+  rpc CompleteTask(TaskRequest) returns (MaintenanceResponse);
+  rpc GetUpcomingTasks(UpcomingTasksRequest) returns (UpcomingTasksResponse);
+}
+
+message ScheduleRequest {
+  string machineId = 1;
+  string description = 2;
+  string scheduledDate = 3;
+}
+
+message TaskRequest {
+  string taskId = 1;
+}
+
+message MaintenanceResponse {
+  string taskId = 1;
+  string status = 2;
+  string machineId = 3;
+  string scheduledDate = 4;
+  string completedDate = 5;
+}
+
+message UpcomingTasksRequest {
+  string fromDate = 1; // ISO date, e.g., "2025-12-27"
+  int32 daysAhead = 2; // optional, how many days ahead to fetch
+}
+
+message UpcomingTasksResponse {
+  repeated MaintenanceResponse tasks = 1;
+}

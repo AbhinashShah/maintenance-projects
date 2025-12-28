@@ -1,0 +1,65 @@
+# =============================
+# Java / Gradle
+# =============================
+*.class
+*.jar
+*.war
+*.ear
+
+# Gradle build directories
+**/build/
+**/out/
+**/libs/
+.gradle/
+gradle-app.setting
+
+# Gradle Wrapper
+gradle/wrapper/gradle-wrapper.jar
+
+# =============================
+# IntelliJ / JetBrains
+# =============================
+*.iml
+*.ipr
+*.iws
+.idea/
+out/
+
+# =============================
+# Protobuf / Generated sources
+# =============================
+**/generated/
+**/extracted-protos/
+**/extracted-include-protos/
+**/generated-sources/
+**/tmp/
+*.proto.bin
+
+# =============================
+# Docker / Podman
+# =============================
+dockerMount/
+*.log
+*.pid
+
+# =============================
+# OS Files
+# =============================
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# =============================
+# Misc / IDE temp files
+# =============================
+*.bak
+*.tmp
+*.backup
+*.orig
+
+# =============================
+# Logs
+# =============================
+*.log
+logs/

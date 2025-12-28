@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "com.factory.grpc.machine";
+option java_outer_classname = "MachineProto";
+
+service MachineService {
+  rpc CreateMachine (CreateMachineRequest) returns (CreateMachineResponse);
+  rpc GetMachineStatus (MachineRequest) returns (MachineStatus);
+}
+
+message CreateMachineRequest {
+  string name = 1;
+  string location = 2;
+  string status = 3;
+  string last_maintenance_date = 4;
+  int32 maintenance_interval_days = 5;
+}
+
+message CreateMachineResponse {
+  string machine_id = 1;
+}
+
+message MachineRequest {
+  string machine_id = 1;
+}
+
+message MachineStatus {
+  string machine_id = 1;
+  string status = 2;
+  string last_maintenance_date = 3;
+}

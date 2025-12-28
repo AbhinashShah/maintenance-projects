@@ -1,0 +1,5 @@
+rootProject.name = 'MachineMaintenenceSchedulerTool'
+
+include 'machine-service'
+include 'maintenance-service'
+include 'api-gateway'
